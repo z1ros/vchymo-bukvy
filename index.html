@@ -126,7 +126,8 @@ function start(id){document.getElementById('homeBtn').classList.remove('hide');c
 function frame(inner){const L=cur.L;const p=cur.rounds.length?cur.i/cur.rounds.length*100:0;
  app.innerHTML=`<div class="top"><h2>${L.t}</h2><span style="font-weight:800;color:#6b6385">${Math.min(cur.i+1,cur.rounds.length)} / ${cur.rounds.length}</span></div><div class="prog"><i style="width:${p}%"></i></div>${inner}`}
 function next(){if(cur.i>=cur.rounds.length)return finish();const r=cur.rounds[cur.i];RENDER[cur.id](r)}
-function advance(delay=700){setTimeout(()=>{cur.i++;next()},delay)}
+function advance(delay=700){if(!cur||cur.lock)return;cur.lock=true;const c=cur;setTimeout(()=>{if(cur!==c)return;c.lock=false;c.i++;next()},delay)}
+document.addEventListener('click',e=>{if(cur&&cur.lock&&e.target.closest('.opt,.tile,.lt')){e.stopPropagation();e.preventDefault()}},true);
 function finish(){const n=cur.err<=1?3:cur.err<=4?2:1;S[cur.id]=Math.max(S[cur.id]||0,n);localStorage.setItem('bukvy-stars',JSON.stringify(S));
  play('P:win');confetti();const id=cur.id;
  app.innerHTML=`<div class="win"><div class="stars">${stars(n)}</div><h2>Рівень пройдено!</h2><p style="font-size:20px">Помилок: ${cur.err}</p>
