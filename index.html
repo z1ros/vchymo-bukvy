@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Вчимо літери: А О У И І Е М Н Л С</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<script src="audio.js"></script>
+<style>
+:root{--bg:#fff8ec;--ink:#2b2340;--e:#ff5a5f;--v:#ff9f1c;--c:#2ec4b6;--b:#4361ee;--g:#2bb673;--card:#fff;--sh:0 6px 0 rgba(43,35,64,.15)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;user-select:none}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.05);position:sticky;top:0;z-index:5}
+header h1{font-size:20px;margin:0;flex:1}
+.btn{border:0;border-radius:18px;padding:12px 18px;font:inherit;font-weight:800;font-size:18px;cursor:pointer;background:var(--b);color:#fff;box-shadow:var(--sh);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(43,35,64,.15)}
+.btn.ghost{background:#eef0ff;color:var(--b)}
+.btn.big{font-size:24px;padding:16px 26px}
+.wrap{max-width:980px;margin:0 auto;padding:18px}
+.hero{text-align:center;padding:10px 0 4px}
+.hero .letters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0}
+.lt{width:56px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;background:#fff;box-shadow:var(--sh);cursor:pointer}
+.lt.v{color:var(--v)} .lt.c{color:var(--c)} .lt.e{background:var(--e);color:#fff;transform:scale(1.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:16px}
+.lvl{background:#fff;border-radius:24px;padding:18px;box-shadow:var(--sh);cursor:pointer;position:relative;overflow:hidden}
+.lvl .n{position:absolute;right:14px;top:8px;font-size:56px;font-weight:900;opacity:.08}
+.lvl h3{margin:0 0 6px;font-size:22px}
+.lvl p{margin:0;color:#6b6385;font-size:15px}
+.lvl .stars{margin-top:10px;font-size:22px;letter-spacing:2px}
+.star{color:#ddd}.star.on{color:#ffc300}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top h2{flex:1;margin:0;font-size:24px}
+.prog{height:14px;background:#eadfcf;border-radius:10px;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+.task{text-align:center;font-size:24px;font-weight:800;margin:6px 0 14px}
+.target{display:inline-flex;align-items:center;justify-content:center;min-width:80px;height:80px;padding:0 14px;border-radius:20px;background:var(--e);color:#fff;font-size:52px;font-weight:900;margin:0 8px;vertical-align:middle;box-shadow:var(--sh)}
+.hunt{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:560px;margin:0 auto}
+.tile{aspect-ratio:1;border-radius:18px;background:#fff;box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;cursor:pointer;transition:transform .1s,background .2s}
+.tile.ok{background:var(--g);color:#fff;transform:scale(.92)}
+.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.pic{font-size:110px;line-height:1.1;text-align:center;margin:4px 0}
+.word{font-size:64px;font-weight:900;text-align:center;letter-spacing:4px}
+.word .e{color:var(--e)}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:18px}
+.opt{min-width:110px;height:96px;border-radius:22px;background:#fff;box-shadow:var(--sh);font-size:48px;font-weight:900;border:0;font-family:inherit;color:var(--ink);cursor:pointer;padding:0 18px}
+.opt.yes{background:var(--g);color:#fff;font-size:32px}.opt.no{background:var(--e);color:#fff;font-size:32px}
+.opt.right{background:var(--g);color:#fff}
+.slots{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.slot{width:70px;height:84px;border-radius:16px;border:4px dashed #c9bfae;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;background:#fffdf8}
+.slot.f{border-style:solid;border-color:var(--g);background:#fff}
+.say{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--v);color:#fff;border:0;cursor:pointer;box-shadow:var(--sh);vertical-align:middle}
+.say svg{width:32px;height:32px;fill:#fff}
+.mixer{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap}
+.col{display:grid;gap:10px}
+.col .lt{width:76px;height:76px;font-size:44px}
+.lt.sel{outline:5px solid var(--b)}
+.result{font-size:96px;font-weight:900;min-width:220px;text-align:center;padding:10px 20px;border-radius:28px;background:#fff;box-shadow:var(--sh)}
+.result .c{color:var(--c)} .result .v{color:var(--v)} .result .v.e{color:var(--e)}
+.sent{font-size:44px;font-weight:900;text-align:center;line-height:1.3}
+.win{text-align:center;padding:30px 10px}
+.win h2{font-size:40px;margin:10px 0}
+.win .stars{font-size:70px}
+.reader{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rcard{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:12px;text-align:center;cursor:pointer}
+.rcard .p{font-size:44px}.rcard .w{font-size:30px;font-weight:900}
+.rcard.s{grid-column:span 2}
+.note{background:#fff3d6;border-radius:16px;padding:12px 16px;color:#6b5a2c;font-size:15px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) scale(.8);background:var(--g);color:#fff;font-weight:900;font-size:28px;padding:12px 26px;border-radius:20px;opacity:0;transition:all .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%) scale(1)}
+.toast.bad{background:var(--e)}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:8}
+.hide{display:none!important}
+@media(max-width:560px){.word{font-size:48px}.pic{font-size:86px}.tile{font-size:34px}.opt{min-width:86px;height:80px;font-size:38px}.slot{width:54px;height:68px;font-size:40px}.sent{font-size:32px}.result{font-size:72px}.col .lt{width:62px;height:62px;font-size:36px}}
+</style>
+</head>
+<body>
+<header><h1>Вчимо літери</h1><button class="btn ghost hide" id="homeBtn" onclick="home()">Меню</button></header>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<canvas id="cf"></canvas>
+<script>
+const VOW="аоуиіе", CON="мнлс";
+const SPK='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const PIC={"слон":"🐘","лимон":"🍋","лама":"🦙","осел":"🫏","сом":"🐟","лис":"🦊","ліс":"🌳🌲🌳","сани":"🛷","мило":"🧼","ніс":"👃","сало":"🥓","мама":"👩","село":"🏡","сім":"7","сіно":"🌾","олені":"🦌🦌","сосна":"🌲","слони":"🐘🐘","лимони":"🍋🍋"};
+const LEVELS=[
+ {id:"hunt",t:"Знайди літеру",d:"Шукаємо Е, И та І серед інших літер."},
+ {id:"hasE",t:"Е чи не Е?",d:"Чи є в слові літера Е?"},
+ {id:"syl",t:"Склади",d:"М + Е = МЕ. Складаємо і читаємо склади."},
+ {id:"miss",t:"Встав літеру",d:"с_ло, ос_л: якої літери бракує?"},
+ {id:"build",t:"Збери слово",d:"Склади слово з літер за картинкою."},
+ {id:"sent",t:"Чи так буває?",d:"Читаємо речення і відповідаємо."},
+ {id:"read",t:"Читанка",d:"Слова і речення для читання вголос."}
+];
+const app=document.getElementById('app');
+let S=JSON.parse(localStorage.getItem('bukvy-stars')||'{}');
+let cur=null;
+const audio=new Audio();
+function play(key){const f=(window.AUDIO||{})[key];if(!f)return;audio.src=f;audio.currentTime=0;audio.play().catch(()=>{});}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const cap=w=>w[0].toUpperCase()+w.slice(1);
+const hl=w=>[...w].map(ch=>/[еЕ]/.test(ch)?`<span class="e">${ch}</span>`:ch).join('');
+let ac;function beep(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);const t=ac.currentTime;
+ if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.1)}else{o.type='square';o.frequency.setValueAtTime(200,t)}
+ g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+(ok?.3:.25));o.start(t);o.stop(t+.3)}catch(e){}}
+function toast(msg,bad){const el=document.getElementById('toast');el.textContent=msg;el.className='toast on'+(bad?' bad':'');clearTimeout(el._t);el._t=setTimeout(()=>el.className='toast',900)}
+function good(){beep(1);toast(pick(["Молодець!","Супер!","Так!","Чудово!"]))}
+function bad(el){beep(0);toast("Ще раз!",1);if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}if(cur)cur.err++}
+function confetti(){const c=document.getElementById('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#ff5a5f','#ff9f1c','#2ec4b6','#4361ee','#ffc300','#2bb673'];
+ let P=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:5+Math.random()*7,c:pick(cols),vy:2+Math.random()*4,vx:-2+Math.random()*4,a:Math.random()*6}));let f=0;
+ (function tick(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.a+=.1;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore()});if(++f<170)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})()}
+
+function home(){cur=null;document.getElementById('homeBtn').classList.add('hide');
+ app.innerHTML=`<div class="hero"><div style="font-size:18px;color:#6b6385">Наші літери (натисни, щоб почути):</div>
+ <div class="letters">${[...VOW,...CON].map(l=>`<div class="lt ${l==='е'?'e':VOW.includes(l)?'v':'c'}" onclick="play('L:${l}')">${l.toUpperCase()}${l}</div>`).join('')}</div>
+ <div style="color:#6b6385">Голосні <b style="color:var(--v)">жовті</b>, приголосні <b style="color:var(--c)">бірюзові</b>, а нова літера <b style="color:var(--e)">Е</b> червона.</div></div>
+ <div class="grid">${LEVELS.map((L,i)=>`<div class="lvl" onclick="start('${L.id}')"><div class="n">${i+1}</div><h3>${L.t}</h3><p>${L.d}</p>${L.id==='read'?'':`<div class="stars">${stars(S[L.id]||0)}</div>`}</div>`).join('')}</div>
+ <div class="note"><b>Для вчителя:</b> рівні йдуть від легкого до складного. Кожен рівень має 8–10 завдань; за мало помилок дитина отримує 3 зірки. Зірки зберігаються на цьому пристрої. Кнопка з динаміком озвучує слово.</div>`;
+ document.querySelector('.lt.e').style.fontSize='32px';document.querySelectorAll('.hero .lt').forEach(e=>{e.style.width='76px'});}
+const stars=n=>[1,2,3].map(i=>`<span class="star ${i<=n?'on':''}">★</span>`).join('');
+
+function start(id){document.getElementById('homeBtn').classList.remove('hide');const L=LEVELS.find(l=>l.id===id);
+ const rounds=GEN[id]();cur={id,L,rounds,i:0,err:0};next()}
+function frame(inner){const L=cur.L;const p=cur.rounds.length?cur.i/cur.rounds.length*100:0;
+ app.innerHTML=`<div class="top"><h2>${L.t}</h2><span style="font-weight:800;color:#6b6385">${Math.min(cur.i+1,cur.rounds.length)} / ${cur.rounds.length}</span></div><div class="prog"><i style="width:${p}%"></i></div>${inner}`}
+function next(){if(cur.i>=cur.rounds.length)return finish();const r=cur.rounds[cur.i];RENDER[cur.id](r)}
+function advance(delay=700){setTimeout(()=>{cur.i++;next()},delay)}
+function finish(){const n=cur.err<=1?3:cur.err<=4?2:1;S[cur.id]=Math.max(S[cur.id]||0,n);localStorage.setItem('bukvy-stars',JSON.stringify(S));
+ play('P:win');confetti();const id=cur.id;
+ app.innerHTML=`<div class="win"><div class="stars">${stars(n)}</div><h2>Рівень пройдено!</h2><p style="font-size:20px">Помилок: ${cur.err}</p>
+ <div class="opts"><button class="btn big" onclick="start('${id}')">Ще раз</button><button class="btn big ghost" onclick="home()">До меню</button></div></div>`}
+
+/* ---------- level generators ---------- */
+const GEN={
+ hunt(){const t=['е','е','и','е','і','е'];return t.map(x=>{const n=x==='е'?6:4;const pool=[...VOW,...CON].filter(l=>l!==x);
+   let tiles=[];for(let i=0;i<n;i++)tiles.push(Math.random()<.5?x.toUpperCase():x);
+   const near=x==='е'?['и','і','с','о']:x==='и'?['і','н','е','м']:['и','е','л','н'];
+   while(tiles.length<20){const l=Math.random()<.6?pick(near):pick(pool);tiles.push(Math.random()<.5?l.toUpperCase():l)}
+   return {x,tiles:shuffle(tiles),n}})},
+ hasE(){const yes=["осел","село","олені","Олена","мене","мені","нема","неон","мале","Емма"],no=["слон","лимон","лама","сом","лис","сани","мило","сало","мама","сіно","малина","Ніна"];
+   return shuffle([...shuffle(yes).slice(0,5),...shuffle(no).slice(0,5)])},
+ syl(){const r=[];const vs=['е','е','и','і','е','а','о','у','е','и'];
+   vs.forEach(v=>{const c=pick([...CON]);r.push({c,v})});return r},
+ miss(){const L=[["село","с_ло","еаи"],["осел","ос_л","еиа"],["олені","ол_ні","еаі"],["мені","м_ні","еаі"],["нема","н_ма","еиа"],["мене","м_не","еиі"],
+   ["слон","сл_н","оуа"],["лимон","л_мон","иеі"],["мило","м_ло","иеа"],["сани","с_ни","аео"],["сало","с_ло","аеу"],["сіно","с_но","іие"],["Олена","Ол_на","еіа"],["лис","л_с","иео"]];
+   const eWords=L.filter(x=>x[2][0]==='е'),other=L.filter(x=>x[2][0]!=='е');
+   return shuffle([...shuffle(eWords).slice(0,5),...shuffle(other).slice(0,5)]).map(([w,m,o])=>({w,m,ans:o[0],opts:shuffle([...o])}))},
+ build(){const easy=["сом","лис","ліс","ніс","сім"],mid=["слон","сани","мило","сало","мама","село","сіно","осел","лама"],hard=["лимон","олені","сосна"];
+   return [...shuffle(easy).slice(0,3),...shuffle(mid).slice(0,4),...shuffle(hard).slice(0,2)]},
+ sent(){return shuffle([["Слон малий.",0,"🐘",0],["Лис у лісі.",1,"🦊🌲",1],["Осел у селі.",1,"🫏🏡",2],["Сом у лісі.",0,"🐟🌲",3],["Олені у лісі.",1,"🦌🌲",4],
+   ["Лама на лимоні.",0,"🦙🍋",5],["Сом у мулі.",1,"🐟",6],["Лис на сосні.",0,"🦊🌲",7],["Мама мила лимон.",1,"👩🍋",11]]).map(([s,a,p,z])=>({s,a,p,z}))},
+ read(){return []}
+};
+/* ---------- renderers ---------- */
+const RENDER={
+ hunt(r){frame(`<div class="task">Знайди всі <span class="target">${r.x.toUpperCase()} ${r.x}</span> <button class="say" onclick="play('L:${r.x}')">${SPK}</button></div>
+   <div class="task" style="font-size:18px;color:#6b6385">Залишилось: <b id="left">${r.n}</b></div>
+   <div class="hunt">${r.tiles.map((t,i)=>`<div class="tile" data-l="${t.toLowerCase()}">${t}</div>`).join('')}</div>`);
+   play('L:'+r.x);let left=r.n;
+   document.querySelectorAll('.tile').forEach(el=>el.onclick=()=>{if(el.classList.contains('ok'))return;
+     if(el.dataset.l===r.x){el.classList.add('ok');beep(1);left--;document.getElementById('left').textContent=left;if(!left){good();advance(900)}}else bad(el)})},
+ hasE(w){frame(`<div class="pic">${PIC[w.toLowerCase()]||''}</div><div class="word">${cap(w)}</div>
+   <div style="text-align:center;margin-top:8px"><button class="say" onclick="play('${w}')">${SPK}</button></div>
+   <div class="task" style="margin-top:14px">Чи є тут літера <span style="color:var(--e)">Е</span>?</div>
+   <div class="opts"><button class="opt yes" data-a="1">Так</button><button class="opt no" data-a="0">Ні</button></div>`);
+   play(w);const has=/е/i.test(w);
+   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if((b.dataset.a==='1')===has){document.querySelector('.word').innerHTML=hl(cap(w));good();advance(1100)}else bad(b)})},
+ syl(r){const target=(r.c+r.v);const opts=shuffle([target,...shuffle(VOW.split('').filter(v=>v!==r.v)).slice(0,1).map(v=>r.c+v),r.c+(r.v==='е'?'и':'е'),pick([...CON].filter(c=>c!==r.c))+r.v].filter((x,i,a)=>a.indexOf(x)===i).slice(0,4));
+   frame(`<div class="task">Склади склад!</div>
+   <div class="mixer"><div class="col">${[...CON].map(c=>`<div class="lt c" data-c="${c}">${c.toUpperCase()}</div>`).join('')}</div>
+   <div style="font-size:50px;font-weight:900">+</div>
+   <div class="col" style="grid-template-columns:1fr 1fr">${[...VOW].map(v=>`<div class="lt ${v==='е'?'e':'v'}" data-v="${v}" style="${v==='е'?'transform:none':''}">${v.toUpperCase()}</div>`).join('')}</div>
+   <div style="font-size:50px;font-weight:900">=</div><div class="result" id="res"><span class="c">?</span></div></div>
+   <div class="task" style="margin-top:22px">Тепер знайди такий самий склад маленькими літерами:</div>
+   <div class="task"><span class="target" style="background:var(--b)">${target.toUpperCase()}</span></div>
+   <div class="opts">${opts.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('')}</div>`);
+   let sc=null,sv=null;const show=()=>{document.getElementById('res').innerHTML=`<span class="c">${(sc||'?').toUpperCase()}</span><span class="v ${sv==='е'?'e':''}">${(sv||'?').toUpperCase()}</span>`};
+   document.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{document.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');sc=e.dataset.c;show();beep(1)});
+   document.querySelectorAll('[data-v]').forEach(e=>e.onclick=()=>{document.querySelectorAll('[data-v]').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');sv=e.dataset.v;show();beep(1)});
+   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.o===target){b.classList.add('right');good();advance(900)}else bad(b)})},
+ miss(r){frame(`<div class="pic">${PIC[r.w.toLowerCase()]||''}</div>
+   <div class="word" id="mw">${cap(r.m).replace('_','<span style="color:#c9bfae">_</span>')}</div>
+   <div style="text-align:center;margin-top:8px"><button class="say" onclick="play('${r.w}')">${SPK}</button></div>
+   <div class="task" style="margin-top:12px">Якої літери бракує?</div>
+   <div class="opts">${r.opts.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('')}</div>`);
+   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.o===r.ans){document.getElementById('mw').innerHTML=hl(cap(r.w));b.classList.add('right');play(r.w);good();advance(1300)}else bad(b)})},
+ build(w){const letters=shuffle([...w]);let pos=0;
+   frame(`<div class="pic">${PIC[w]||''}</div><div style="text-align:center"><button class="say" onclick="play('${w}')">${SPK}</button></div>
+   <div class="slots">${[...w].map(()=>`<div class="slot"></div>`).join('')}</div>
+   <div class="opts">${letters.map((l,i)=>`<button class="opt" data-l="${l}" data-i="${i}">${l}</button>`).join('')}</div>`);
+   play(w);const slots=document.querySelectorAll('.slot');
+   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(b.dataset.l===w[pos]){slots[pos].textContent=w[pos];slots[pos].classList.add('f');if(w[pos]==='е')slots[pos].style.color='var(--e)';pos++;b.disabled=true;b.style.visibility='hidden';beep(1);
+     if(pos===w.length){play(w);good();advance(1300)}}else bad(b)})},
+ sent(r){frame(`<div class="pic" style="font-size:90px">${r.p}</div><div class="sent">${hl(r.s)}</div>
+   <div style="text-align:center;margin-top:10px"><button class="say" onclick="play('${r.s}')">${SPK}</button></div>
+   <div class="task" style="margin-top:14px">Чи так буває?</div>
+   <div class="opts"><button class="opt yes" data-a="1">Так</button><button class="opt no" data-a="0">Ні</button></div>`);
+   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(+b.dataset.a===r.a){good();advance(900)}else bad(b)})},
+};
+GEN.read=()=>[];
+const _start=start;
+start=function(id){if(id!=='read')return _start(id);document.getElementById('homeBtn').classList.remove('hide');
+ const syl=[...CON].map(c=>[...VOW].map(v=>c+v));
+ const words=["мама","сало","сани","лама","мило","сом","ніс","лис","ліс","сім","слон","сіно","лимон","малина","сосна","Ніна","Ліна","осел","село","олені","Олена","Емма","мене","мені","нема","мале","неон"];
+ const sents=["Слон малий.","Лис у лісі.","Осел у селі.","Олені у лісі.","Сом у мулі.","У мами сало.","Олена мала.","Сани у селі.","Мама мила лимон."];
+ app.innerHTML=`<div class="top"><h2>Читанка</h2></div>
+ <div class="task" style="text-align:left">1. Склади</div>
+ <table style="margin:0 auto;border-spacing:8px">${syl.map(row=>`<tr>${row.map(s=>`<td style="background:#fff;border-radius:14px;box-shadow:var(--sh);padding:10px 14px;font-size:34px;font-weight:900">${hl(s.toUpperCase())}</td>`).join('')}</tr>`).join('')}</table>
+ <div class="task" style="text-align:left">2. Обернені склади</div>
+ <div class="opts" style="justify-content:flex-start">${["ам","ом","ум","ем","ан","он","ен","ал","ол","ел","ас","ос","ес","ін","ім","им"].map(s=>`<span class="opt" style="height:64px;font-size:32px;display:inline-flex;align-items:center">${hl(s)}</span>`).join('')}</div>
+ <div class="task" style="text-align:left;margin-top:18px">3. Слова (натисни, щоб почути)</div>
+ <div class="reader">${words.map(w=>`<div class="rcard" onclick="play('${w}')"><div class="p">${PIC[w.toLowerCase()]||'&nbsp;'}</div><div class="w">${hl(cap(w))}</div></div>`).join('')}</div>
+ <div class="task" style="text-align:left;margin-top:18px">4. Речення</div>
+ <div class="reader">${sents.map(s=>`<div class="rcard s" onclick="play('${s}')"><div class="w">${hl(s)}</div></div>`).join('')}</div>`};
+home();
+</script>
+</body>
+</html>
