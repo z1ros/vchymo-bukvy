@@ -119,7 +119,7 @@ function home(){cur=null;document.getElementById('homeBtn').classList.add('hide'
  <div class="letters">${[...VOW,...CON].map(l=>`<div class="lt ${l==='е'?'e':VOW.includes(l)?'v':'c'}" onclick="play('L:${l}')">${l.toUpperCase()}${l}</div>`).join('')}</div>
  <div style="color:#6b6385">Голосні <b style="color:var(--v)">жовті</b>, приголосні <b style="color:var(--c)">бірюзові</b>, а нова літера <b style="color:var(--e)">Е</b> червона.</div></div>
  <div class="grid">${LEVELS.map((L,i)=>`<div class="lvl" onclick="start('${L.id}')"><div class="n">${i+1}</div><h3>${L.t}</h3><p>${L.d}</p>${L.id==='read'?'':`<div class="stars">${stars(S[L.id]||0)}</div>`}</div>`).join('')}</div>
- <div class="note"><b>Для вчителя:</b> рівні йдуть від легкого до складного. Кожен рівень має 8–10 завдань; за мало помилок дитина отримує 3 зірки. Зірки зберігаються на цьому пристрої. Кнопка з динаміком озвучує слово.</div>`;
+ <div class="note"><b>Для вчителя:</b> рівні йдуть від легкого до складного. Кожен рівень має 8–10 завдань; за мало помилок дитина отримує 3 зірки. Зірки зберігаються на цьому пристрої. Кнопка з динаміком озвучує слово. <a href="Vchymo-litery-zoshyt.pdf" target="_blank" style="color:var(--b);font-weight:800">Завантажити PDF-зошит для друку</a></div>`;
  document.querySelector('.lt.e').style.fontSize='32px';document.querySelectorAll('.hero .lt').forEach(e=>{e.style.width='76px'});}
 const stars=n=>[1,2,3].map(i=>`<span class="star ${i<=n?'on':''}">★</span>`).join('');
 
