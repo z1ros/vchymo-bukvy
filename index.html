@@ -67,12 +67,14 @@ header h1{font-size:20px;margin:0;flex:1}
 .rcard .p{font-size:44px}.rcard .w{font-size:30px;font-weight:900}
 .rcard.s{grid-column:span 2}
 .note{background:#fff3d6;border-radius:16px;padding:12px 16px;color:#6b5a2c;font-size:15px;margin-top:18px}
+.sylg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:640px}
+.sylg div{background:#fff;border-radius:14px;box-shadow:var(--sh);padding:10px 0;text-align:center;font-size:32px;font-weight:900}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) scale(.8);background:var(--g);color:#fff;font-weight:900;font-size:28px;padding:12px 26px;border-radius:20px;opacity:0;transition:all .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translateX(-50%) scale(1)}
 .toast.bad{background:var(--e)}
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:8}
 .hide{display:none!important}
-@media(max-width:560px){.word{font-size:48px}.pic{font-size:86px}.tile{font-size:34px}.opt{min-width:86px;height:80px;font-size:38px}.slot{width:54px;height:68px;font-size:40px}.sent{font-size:32px}.result{font-size:72px}.col .lt{width:62px;height:62px;font-size:36px}}
+@media(max-width:560px){.word{font-size:48px}.pic{font-size:86px}.tile{font-size:34px}.opt{min-width:86px;height:80px;font-size:38px}.slot{width:54px;height:68px;font-size:40px}.sent{font-size:32px}.result{font-size:72px}.col .lt{width:54px;height:54px;font-size:30px}.sylg div{font-size:20px;padding:8px 0}.mixer{gap:10px}}
 </style>
 </head>
 <body>
@@ -208,7 +210,7 @@ start=function(id){if(id!=='read')return _start(id);document.getElementById('hom
  const sents=["Слон малий.","Лис у лісі.","Осел у селі.","Олені у лісі.","Сом у мулі.","У мами сало.","Олена мала.","Сани у селі.","Мама мила лимон."];
  app.innerHTML=`<div class="top"><h2>Читанка</h2></div>
  <div class="task" style="text-align:left">1. Склади</div>
- <table style="margin:0 auto;border-spacing:8px">${syl.map(row=>`<tr>${row.map(s=>`<td style="background:#fff;border-radius:14px;box-shadow:var(--sh);padding:10px 14px;font-size:34px;font-weight:900">${hl(s.toUpperCase())}</td>`).join('')}</tr>`).join('')}</table>
+ <div class="sylg">${syl.flat().map(s=>`<div>${hl(s.toUpperCase())}</div>`).join('')}</div>
  <div class="task" style="text-align:left">2. Обернені склади</div>
  <div class="opts" style="justify-content:flex-start">${["ам","ом","ум","ем","ан","он","ен","ал","ол","ел","ас","ос","ес","ін","ім","им"].map(s=>`<span class="opt" style="height:64px;font-size:32px;display:inline-flex;align-items:center">${hl(s)}</span>`).join('')}</div>
  <div class="task" style="text-align:left;margin-top:18px">3. Слова (натисни, щоб почути)</div>
